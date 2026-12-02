@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: northline-stays-kolotushkin
+  datasource:
+    url: "jdbc:h2:file:./northline-stays-db;DB_CLOSE_ON_EXIT=FALSE"
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  sql:
+    init:
+      mode: never
+
+app:
+  demo-data:
+    enabled: true
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always

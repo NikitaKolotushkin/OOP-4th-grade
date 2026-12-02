@@ -1,0 +1,28 @@
+# Maven / Java
+target/
+*.class
+*.jar
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+
+# H2
+/northline-stays-db.mv.db
+/northline-stays-db.trace.db
+/northline-stays-db.lock.db
+
+*.mv.db
+*.trace.db
+*.lock.db

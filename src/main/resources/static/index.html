@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#15232d">
+<meta name="description" content="Рабочая панель Northline Stays — отели, статистика и последние бронирования.">
+<title>Обзор — Northline Stays</title>
+<link rel="stylesheet" href="/css/styles.css"><script src="/js/common.js" defer></script><script src="/js/dashboard.js" defer></script>
+</head><body data-page="overview"><div class="app-shell"><aside class="sidebar">
+  <a class="brand" href="/index.html"><span class="brand-symbol">N<span>↗</span></span><span><strong class="brand-name">northline</strong><small class="brand-subtitle">STAYS / BOOKING SYSTEM</small></span></a>
+  <p class="sidebar-caption">Рабочее пространство</p>
+  <nav class="side-nav" aria-label="Основная навигация">
+    <a class="side-link" data-nav="overview" href="/index.html"><span class="side-icon">◫</span>Обзор</a>
+    <a class="side-link" data-nav="hotels" href="/hotels.html"><span class="side-icon">▤</span>Каталог отелей</a>
+    <a class="side-link" data-nav="search" href="/search.html"><span class="side-icon">⌕</span>Свободные номера</a>
+    <a class="side-link" data-nav="bookings" href="/bookings.html"><span class="side-icon">▣</span>Бронирования</a>
+    <a class="side-link" data-nav="manage" href="/manage.html"><span class="side-icon">⚙</span>Управление данными</a>
+  </nav>
+  <div class="sidebar-bottom"><div class="system-tag"><span class="system-dot"></span> СИСТЕМА РАБОТАЕТ</div><p class="sidebar-footnote">Northline Stays<br>Учебный сервис бронирования</p></div>
+</aside><div class="main-area">
+<header class="topbar"><div class="crumbs"><button class="mobile-menu" data-mobile-menu type="button" aria-label="Открыть меню">☰</button><span>NORTHLINE</span><span>/</span><strong>ОБЗОР</strong></div><div class="topbar-right"><span class="top-date" data-today></span><a class="quick-search" href="/search.html">⌕ &nbsp; Быстрый поиск</a><div class="user-chip"><span class="user-avatar">NS</span><span class="user-meta"><strong>Northline Desk</strong><small>Панель бронирования</small></span></div></div></header>
+<main class="page-content">
+<section class="page-heading"><div class="page-heading-copy"><p class="overline">NORTHLINE / WORKSPACE</p><h1>Планируйте поездки.<br><em>Управляйте бронями.</em></h1><p class="description">Рабочая панель для поиска отелей, подбора свободных номеров и контроля бронирований в одном месте.</p></div><div class="heading-actions"><a class="button button-primary" href="/hotels.html">Открыть каталог <span>↗</span></a><a class="button button-accent" href="/search.html">Найти номер <span>⌕</span></a></div></section>
+<section class="stats-grid" aria-label="Статистика">
+<article class="stat-card"><span class="stat-label">Отелей в каталоге</span><strong class="stat-value" id="stat-hotels">—</strong><div class="stat-foot"><span class="trend">LIVE</span> Доступны для поиска</div></article>
+<article class="stat-card"><span class="stat-label">Всего номеров</span><strong class="stat-value" id="stat-rooms">—</strong><div class="stat-foot">В базе данных сервиса</div></article>
+<article class="stat-card"><span class="stat-label">Всего бронирований</span><strong class="stat-value" id="stat-bookings">—</strong><div class="stat-foot">Созданные и завершённые</div></article>
+<article class="stat-card"><span class="stat-label">Активные</span><strong class="stat-value" id="stat-active">—</strong><div class="stat-foot">Ожидают поездки</div></article>
+</section>
+<div class="dashboard-grid">
+<section class="welcome-panel"><div class="welcome-copy"><p class="overline">КОНТРОЛЬ ПОЕЗДКИ / 01</p><h2>Хороший маршрут начинается с правильного места.</h2><p>Сравните варианты по городу, цене и вместимости. Сервис проверит даты и не позволит оформить две брони на один номер одновременно.</p><a class="button button-accent" href="/search.html">Подобрать размещение ↗</a></div><div class="welcome-art" aria-hidden="true"><div class="compass-mark">N↗</div><span class="art-caption">55°45' N / NEXT STOP</span></div></section>
+<section class="panel quick-panel"><div class="panel-head"><div><h2 class="panel-title">Быстрые действия</h2><p class="panel-subtitle">Самые нужные разделы</p></div><span class="mono">01—04</span></div><div class="quick-links"><a class="quick-link" href="/hotels.html"><span class="quick-link-icon">▤</span><span class="quick-link-copy"><strong>Посмотреть отели</strong><span>Каталог и адреса</span></span><span class="quick-link-arrow">↗</span></a><a class="quick-link" href="/search.html"><span class="quick-link-icon">⌕</span><span class="quick-link-copy"><strong>Проверить свободные номера</strong><span>Даты и количество гостей</span></span><span class="quick-link-arrow">↗</span></a><a class="quick-link" href="/bookings.html"><span class="quick-link-icon">▣</span><span class="quick-link-copy"><strong>Управлять бронированиями</strong><span>Подтверждение и отмена</span></span><span class="quick-link-arrow">↗</span></a></div></section>
+</div>
+<div class="section-title-row"><div><h2>Отели, с которых можно начать</h2><p>Варианты из текущего каталога</p></div><a class="text-button" href="/hotels.html">Весь каталог ↗</a></div>
+<section id="featured-hotels" class="hotel-grid"><div class="loading-state"><p>Загружаем отели…</p></div></section>
+<div class="section-title-row"><div><h2>Последние бронирования</h2><p>Быстрый доступ к деталям и статусам</p></div><a class="text-button" href="/bookings.html">Все бронирования ↗</a></div>
+<section id="recent-bookings" class="booking-list"><div class="loading-state"><p>Загружаем бронирования…</p></div></section>
+</main>
+<footer class="site-footer"><span><strong>northline</strong> &nbsp; / &nbsp; STAYS</span><span>Простое бронирование. Понятные условия.</span><a href="/index.html">На главную ↑</a></footer>
+</div></div><div class="toast" id="toast" role="status" aria-live="polite"></div></body></html>

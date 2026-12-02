@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#15232d">
+<meta name="description" content="Страница управления бронированиями и статусами.">
+<title>Бронирования — Northline Stays</title>
+<link rel="stylesheet" href="/css/styles.css"><script src="/js/common.js" defer></script><script src="/js/bookings.js" defer></script>
+</head><body data-page="bookings"><div class="app-shell"><aside class="sidebar">
+  <a class="brand" href="/index.html"><span class="brand-symbol">N<span>↗</span></span><span><strong class="brand-name">northline</strong><small class="brand-subtitle">STAYS / BOOKING SYSTEM</small></span></a>
+  <p class="sidebar-caption">Рабочее пространство</p>
+  <nav class="side-nav" aria-label="Основная навигация">
+    <a class="side-link" data-nav="overview" href="/index.html"><span class="side-icon">◫</span>Обзор</a>
+    <a class="side-link" data-nav="hotels" href="/hotels.html"><span class="side-icon">▤</span>Каталог отелей</a>
+    <a class="side-link" data-nav="search" href="/search.html"><span class="side-icon">⌕</span>Свободные номера</a>
+    <a class="side-link" data-nav="bookings" href="/bookings.html"><span class="side-icon">▣</span>Бронирования</a>
+    <a class="side-link" data-nav="manage" href="/manage.html"><span class="side-icon">⚙</span>Управление данными</a>
+  </nav>
+  <div class="sidebar-bottom"><div class="system-tag"><span class="system-dot"></span> СИСТЕМА РАБОТАЕТ</div><p class="sidebar-footnote">Northline Stays<br>Учебный сервис бронирования</p></div>
+</aside><div class="main-area">
+<header class="topbar"><div class="crumbs"><button class="mobile-menu" data-mobile-menu type="button" aria-label="Открыть меню">☰</button><span>NORTHLINE</span><span>/</span><strong>УПРАВЛЕНИЕ БРОНИРОВАНИЯМИ</strong></div><div class="topbar-right"><span class="top-date" data-today></span><a class="quick-search" href="/search.html">⌕ &nbsp; Быстрый поиск</a><div class="user-chip"><span class="user-avatar">NS</span><span class="user-meta"><strong>Northline Desk</strong><small>Панель бронирования</small></span></div></div></header>
+<main class="page-content">
+<section class="page-heading"><div class="page-heading-copy"><p class="overline">BOOKING DESK / 03</p><h1>Все поездки — <em>под контролем.</em></h1><p class="description">Просматривайте историю бронирований, проверяйте стоимость и управляйте статусами. Подтверждённые и созданные брони можно отменить; завершённые записи остаются в истории.</p></div><div class="heading-actions"><a class="button button-accent" href="/search.html">Новое бронирование ↗</a></div></section>
+<section class="stat-mini-grid"><article class="stat-mini"><span>Всего записей</span><strong id="bookings-total">—</strong></article><article class="stat-mini"><span>Требуют подтверждения</span><strong id="bookings-created">—</strong></article><article class="stat-mini"><span>Подтверждено</span><strong id="bookings-confirmed">—</strong></article></section>
+<form id="booking-filters" class="panel filters-panel"><label class="field-label">Клиент<select id="booking-client-filter"><option value="">Все клиенты</option></select></label><label class="field-label">Статус<select id="booking-status-filter"><option value="">Все статусы</option><option value="CREATED">Создано</option><option value="CONFIRMED">Подтверждено</option><option value="COMPLETED">Завершено</option><option value="CANCELLED">Отменено</option></select></label><button class="button button-primary" type="submit">Применить ↗</button></form>
+<div class="results-toolbar"><span id="booking-result-count">Загружаем бронирования…</span><span>Откройте запись для деталей</span></div><section id="bookings-list" class="booking-list"><div class="loading-state"><p>Загружаем бронирования…</p></div></section>
+</main>
+<footer class="site-footer"><span><strong>northline</strong> &nbsp; / &nbsp; STAYS</span><span>Простое бронирование. Понятные условия.</span><a href="/index.html">На главную ↑</a></footer>
+</div></div><div class="toast" id="toast" role="status" aria-live="polite"></div></body></html>

@@ -1,0 +1,6 @@
+package ru.kolotushkin.northline.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import ru.kolotushkin.northline.model.entity.Hotel;
+
+public interface HotelRepository extends JpaRepository<Hotel, Long> { }

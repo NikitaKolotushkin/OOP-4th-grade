@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15232d">
+  <meta name="description" content="Управление отелями, номерами, клиентами и бронированиями Northline Stays.">
+  <title>Управление данными — Northline Stays</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/common.js" defer></script><script src="/js/manage.js" defer></script>
+</head>
+<body data-page="manage">
+<div class="app-shell"><aside class="sidebar">
+  <a class="brand" href="/index.html"><span class="brand-symbol">N<span>↗</span></span><span><strong class="brand-name">northline</strong><small class="brand-subtitle">STAYS / BOOKING SYSTEM</small></span></a>
+  <p class="sidebar-caption">Рабочее пространство</p>
+  <nav class="side-nav" aria-label="Основная навигация">
+    <a class="side-link" data-nav="overview" href="/index.html"><span class="side-icon">◫</span>Обзор</a>
+    <a class="side-link" data-nav="hotels" href="/hotels.html"><span class="side-icon">▤</span>Каталог отелей</a>
+    <a class="side-link" data-nav="search" href="/search.html"><span class="side-icon">⌕</span>Свободные номера</a>
+    <a class="side-link" data-nav="bookings" href="/bookings.html"><span class="side-icon">▣</span>Бронирования</a>
+    <a class="side-link" data-nav="manage" href="/manage.html"><span class="side-icon">⚙</span>Управление данными</a>
+  </nav>
+  <div class="sidebar-bottom"><div class="system-tag"><span class="system-dot"></span> УПРАВЛЕНИЕ</div><p class="sidebar-footnote">Northline Stays<br>Безопасное изменение справочников</p></div>
+</aside>
+<div class="main-area">
+  <header class="topbar"><div class="crumbs"><button class="mobile-menu" data-mobile-menu type="button" aria-label="Открыть меню">☰</button><span>NORTHLINE</span><span>/</span><strong>УПРАВЛЕНИЕ</strong></div><div class="topbar-right"><span class="top-date" data-today></span><a class="quick-search" href="/search.html">⌕ &nbsp; Быстрый поиск</a><div class="user-chip"><span class="user-avatar">NS</span><span class="user-meta"><strong>Northline Desk</strong><small>Панель управления</small></span></div></div></header>
+  <main class="page-content manage-content">
+    <section class="page-heading"><div class="page-heading-copy"><p class="overline">SYSTEM / DATA CONTROL</p><h1>Управление <em>данными.</em></h1><p class="description">Создавайте и обновляйте отели, номера, типы комнат, клиентов и бронирования. Удаление связанных записей ограничено, чтобы не потерять историю поездок.</p></div><div class="heading-actions"><button class="button button-outline" id="manage-refresh" type="button">↻ Обновить данные</button></div></section>
+    <section class="manage-summary stats-grid" aria-label="Количество записей">
+      <article class="stat-card"><span class="stat-label">Отели</span><strong class="stat-value" id="manage-count-hotels">—</strong><div class="stat-foot">Каталог размещения</div></article>
+      <article class="stat-card"><span class="stat-label">Номера</span><strong class="stat-value" id="manage-count-rooms">—</strong><div class="stat-foot">Физические номера</div></article>
+      <article class="stat-card"><span class="stat-label">Клиенты</span><strong class="stat-value" id="manage-count-clients">—</strong><div class="stat-foot">Зарегистрированные гости</div></article>
+      <article class="stat-card"><span class="stat-label">Бронирования</span><strong class="stat-value" id="manage-count-bookings">—</strong><div class="stat-foot">История поездок</div></article>
+    </section>
+    <div class="manage-tabs" role="tablist" aria-label="Тип данных">
+      <button class="manage-tab active" type="button" role="tab" aria-selected="true" data-tab="hotels">Отели</button>
+      <button class="manage-tab" type="button" role="tab" aria-selected="false" data-tab="rooms">Номера</button>
+      <button class="manage-tab" type="button" role="tab" aria-selected="false" data-tab="types">Типы номеров</button>
+      <button class="manage-tab" type="button" role="tab" aria-selected="false" data-tab="clients">Клиенты</button>
+      <button class="manage-tab" type="button" role="tab" aria-selected="false" data-tab="bookings">Бронирования</button>
+    </div>
+
+    <section class="manage-panel active" data-panel="hotels" role="tabpanel">
+      <div class="manage-section-head"><div><p class="overline">CATALOG / HOTELS</p><h2>Отели</h2><p>Название, город и адрес. Отель можно удалить только после удаления его номеров.</p></div></div>
+      <div class="manage-grid"><form class="panel manage-form" id="hotel-form"><input type="hidden" id="hotel-id"><div class="panel-head"><div><h3 class="panel-title" id="hotel-form-title">Добавить отель</h3><p class="panel-subtitle">Поля со звёздочкой обязательны</p></div><span class="mono">01</span></div>
+        <label class="field-label">Название отеля *<input class="form-control" id="hotel-name" required maxlength="120" placeholder="Например, North Dock Hotel"></label>
+        <label class="field-label">Город *<input class="form-control" id="hotel-city" required maxlength="100" placeholder="Казань"></label>
+        <label class="field-label">Адрес *<input class="form-control" id="hotel-address" required maxlength="200" placeholder="Улица и номер дома"></label>
+        <div class="form-actions"><button class="button button-primary" type="submit">Сохранить отель</button><button class="button button-outline" type="button" data-reset-form="hotel-form">Очистить</button></div>
+      </form><section class="panel manage-list"><div class="panel-head"><div><h3 class="panel-title">Все отели</h3><p class="panel-subtitle" id="hotel-row-count">Загрузка…</p></div></div><div class="manage-table-wrap"><table class="manage-table"><thead><tr><th>ID</th><th>Название / город</th><th>Номеров</th><th>Действия</th></tr></thead><tbody id="hotel-rows"><tr><td colspan="4">Загрузка…</td></tr></tbody></table></div></section></div>
+    </section>
+
+    <section class="manage-panel" data-panel="rooms" role="tabpanel" hidden>
+      <div class="manage-section-head"><div><p class="overline">INVENTORY / ROOMS</p><h2>Номера</h2><p>У каждого номера есть отель, тип, вместимость и цена за ночь. Записи с историей броней не удаляются.</p></div></div>
+      <div class="manage-grid"><form class="panel manage-form" id="room-form"><input type="hidden" id="room-id"><div class="panel-head"><div><h3 class="panel-title" id="room-form-title">Добавить номер</h3><p class="panel-subtitle">Выберите отель и тип номера</p></div><span class="mono">02</span></div>
+        <label class="field-label">Отель *<select class="form-control" id="room-hotel" required></select></label>
+        <label class="field-label">Номер комнаты *<input class="form-control" id="room-number" required maxlength="20" placeholder="101"></label>
+        <label class="field-label">Тип номера *<select class="form-control" id="room-type" required></select></label>
+        <div class="form-grid-2"><label class="field-label">Вместимость *<input class="form-control" id="room-capacity" type="number" min="1" required value="2"></label><label class="field-label">Цена за ночь, ₽ *<input class="form-control" id="room-price" type="number" min="1" step="0.01" required value="4000"></label></div>
+        <div class="form-actions"><button class="button button-primary" type="submit">Сохранить номер</button><button class="button button-outline" type="button" data-reset-form="room-form">Очистить</button></div>
+      </form><section class="panel manage-list"><div class="panel-head"><div><h3 class="panel-title">Все номера</h3><p class="panel-subtitle" id="room-row-count">Загрузка…</p></div></div><div class="manage-table-wrap"><table class="manage-table"><thead><tr><th>ID / номер</th><th>Отель</th><th>Тип / гости</th><th>Цена</th><th>Действия</th></tr></thead><tbody id="room-rows"><tr><td colspan="5">Загрузка…</td></tr></tbody></table></div></section></div>
+    </section>
+
+    <section class="manage-panel" data-panel="types" role="tabpanel" hidden>
+      <div class="manage-section-head"><div><p class="overline">INVENTORY / ROOM TYPES</p><h2>Типы номеров</h2><p>Тип определяет категорию номера. Тип, который уже назначен номерам, удалить нельзя.</p></div></div>
+      <div class="manage-grid"><form class="panel manage-form" id="type-form"><input type="hidden" id="type-id"><div class="panel-head"><div><h3 class="panel-title" id="type-form-title">Добавить тип</h3><p class="panel-subtitle">Короткое понятное название</p></div><span class="mono">03</span></div>
+        <label class="field-label">Название типа *<input class="form-control" id="type-name" required maxlength="60" placeholder="Комфорт+"></label>
+        <label class="field-label">Описание<textarea class="form-control" id="type-description" maxlength="300" rows="4" placeholder="Описание размещения"></textarea></label>
+        <div class="form-actions"><button class="button button-primary" type="submit">Сохранить тип</button><button class="button button-outline" type="button" data-reset-form="type-form">Очистить</button></div>
+      </form><section class="panel manage-list"><div class="panel-head"><div><h3 class="panel-title">Все типы</h3><p class="panel-subtitle" id="type-row-count">Загрузка…</p></div></div><div class="manage-table-wrap"><table class="manage-table"><thead><tr><th>ID</th><th>Название</th><th>Описание</th><th>Действия</th></tr></thead><tbody id="type-rows"><tr><td colspan="4">Загрузка…</td></tr></tbody></table></div></section></div>
+    </section>
+
+    <section class="manage-panel" data-panel="clients" role="tabpanel" hidden>
+      <div class="manage-section-head"><div><p class="overline">CUSTOMERS / CLIENTS</p><h2>Клиенты</h2><p>Email должен быть уникальным. Клиента с историей бронирований можно редактировать, но нельзя удалить, чтобы не потерять историю.</p></div></div>
+      <div class="manage-grid"><form class="panel manage-form" id="client-form"><input type="hidden" id="client-id"><div class="panel-head"><div><h3 class="panel-title" id="client-form-title">Добавить клиента</h3><p class="panel-subtitle">Контактные данные</p></div><span class="mono">04</span></div>
+        <label class="field-label">Имя клиента *<input class="form-control" id="client-name" required maxlength="120" placeholder="Иван Иванов"></label>
+        <label class="field-label">Email *<input class="form-control" id="client-email" type="email" required maxlength="160" placeholder="name@example.com"></label>
+        <div class="form-actions"><button class="button button-primary" type="submit">Сохранить клиента</button><button class="button button-outline" type="button" data-reset-form="client-form">Очистить</button></div>
+      </form><section class="panel manage-list"><div class="panel-head"><div><h3 class="panel-title">Все клиенты</h3><p class="panel-subtitle" id="client-row-count">Загрузка…</p></div></div><div class="manage-table-wrap"><table class="manage-table"><thead><tr><th>ID</th><th>Имя</th><th>Email</th><th>Действия</th></tr></thead><tbody id="client-rows"><tr><td colspan="4">Загрузка…</td></tr></tbody></table></div></section></div>
+    </section>
+
+    <section class="manage-panel" data-panel="bookings" role="tabpanel" hidden>
+      <div class="manage-section-head"><div><p class="overline">RESERVATIONS / BOOKINGS</p><h2>Бронирования</h2><p>Редактировать можно только записи со статусом CREATED. Подтверждённые брони завершаются после даты выезда; отменённые и завершённые хранятся в истории.</p></div><a class="button button-outline" href="/booking-create.html">Обычная форма брони ↗</a></div>
+      <div class="manage-grid"><form class="panel manage-form" id="booking-form"><input type="hidden" id="manage-booking-id"><div class="panel-head"><div><h3 class="panel-title" id="booking-form-title">Создать бронирование</h3><p class="panel-subtitle">Цена фиксируется на момент создания</p></div><span class="mono">05</span></div>
+        <label class="field-label">Клиент *<select class="form-control" id="manage-booking-client" required></select></label>
+        <label class="field-label">Номер *<select class="form-control" id="manage-booking-room" required></select></label>
+        <div class="form-grid-2"><label class="field-label">Заезд *<input class="form-control" id="manage-checkin" type="date" required></label><label class="field-label">Выезд *<input class="form-control" id="manage-checkout" type="date" required></label></div>
+        <label class="field-label">Количество гостей *<input class="form-control" id="manage-guests" type="number" min="1" required value="2"></label>
+        <div class="form-actions"><button class="button button-primary" type="submit">Сохранить бронь</button><button class="button button-outline" type="button" data-reset-form="booking-form">Очистить</button></div>
+        <p class="manage-hint">Нельзя бронировать номер на прошедшие даты, превышать вместимость или пересекаться с другой бронью.</p>
+      </form><section class="panel manage-list"><div class="panel-head"><div><h3 class="panel-title">История бронирований</h3><p class="panel-subtitle" id="booking-row-count">Загрузка…</p></div></div><div class="manage-table-wrap"><table class="manage-table"><thead><tr><th>Бронь</th><th>Клиент / отель</th><th>Период</th><th>Итог</th><th>Статус / действия</th></tr></thead><tbody id="manage-booking-rows"><tr><td colspan="5">Загрузка…</td></tr></tbody></table></div></section></div>
+    </section>
+    <div class="manage-safety"><strong>Защита данных</strong><span>Удаление связанных записей запрещено, если это разрушит историю бронирований. В таких случаях сначала используйте действие «Отменить» или переназначьте связанные номера.</span></div>
+  </main>
+  <footer class="site-footer"><span><strong>northline</strong> &nbsp; / &nbsp; STAYS</span><span>Управление данными без потери истории</span><a href="/index.html">На главную ↑</a></footer>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>
